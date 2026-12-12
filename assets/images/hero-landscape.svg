@@ -1,0 +1,22 @@
+<svg viewBox="0 0 640 570" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+            <rect width="640" height="570" fill="#e4e5d8"/>
+            <circle cx="454" cy="130" r="59" fill="#c9845d"/>
+            <path d="M0 322L95 221 168 284 274 145 376 278 470 189 640 333V570H0Z" fill="#9cae95"/>
+            <path d="M0 374L118 271 216 353 333 242 438 345 550 276 640 361V570H0Z" fill="#718a70"/>
+            <path d="M0 393C109 348 197 361 282 402S479 428 640 365V570H0Z" fill="#c2cba9"/>
+            <path d="M0 430C112 389 192 401 277 440S486 457 640 407V570H0Z" fill="#a0b28e"/>
+            <path d="M0 468C113 431 211 440 303 478S490 499 640 448V570H0Z" fill="#7c9978"/>
+            <path d="M0 500C107 468 226 482 321 514S522 536 640 492V570H0Z" fill="#5c7b64"/>
+            <g fill="none" stroke="#e9e5cf" stroke-width="3" opacity=".88">
+              <path d="M-10 446C99 406 186 414 279 453S473 478 650 420"/>
+              <path d="M-10 474C111 436 212 447 304 482S493 509 650 453"/>
+              <path d="M-10 508C117 472 232 482 326 515S515 542 650 489"/>
+              <path d="M-10 540C125 506 249 514 344 546S531 570 650 521"/>
+            </g>
+            <g fill="#314b3c">
+              <path d="M95 363q-18-36 4-61q25 26 7 61z"/><path d="M102 367q-32-23-26-51q34 8 34 50z"/><path d="M104 364q13-34 38-31q-1 33-38 39z"/>
+              <path d="M545 374q-20-39 3-66q28 28 8 65z"/><path d="M555 375q-35-25-28-55q37 10 37 55z"/><path d="M556 373q14-37 43-33q-1 36-43 43z"/>
+            </g>
+            <g stroke="#314b3c" stroke-width="4" fill="none" stroke-linecap="round"><path d="M103 368v47M556 376v44"/></g>
+            <path d="M0 0H640V570H0Z" fill="none" stroke="#fffdf6" stroke-width="20" opacity=".3"/>
+          </svg>

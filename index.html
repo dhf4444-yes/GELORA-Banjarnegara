@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#53684e">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Platform Informasi GELORA Banjarnegara — informasi jejaring pelatihan vokasi, TEFA, agroindustri, dan kesempatan kerja.">
+  <title>GELORA Banjarnegara — Keterampilan untuk Masa Depan</title>
+  <style>
+    :root {
+      --forest: #53684e;
+      --forest-2: #71846a;
+      --cream: #f3f7ef;
+      --paper: #fbfcf8;
+      --sage: #e2ebdd;
+      --sage-2: #b9c9b1;
+      --clay: #a77758;
+      --clay-light: #e9dccb;
+      --ink: #29342a;
+      --muted: #6f796c;
+      --line: #d7e0d3;
+      --white: #fffef9;
+      --shadow: 0 18px 45px rgba(36, 48, 39, .09);
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", serif;
+      --sans: Arial, Helvetica, sans-serif;
+      --radius: 18px;
+      --content: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); line-height: 1.58; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .container { width: min(var(--content), calc(100% - 44px)); margin: 0 auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--clay); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -.035em; }
+    h1 { font-size: clamp(42px, 6.5vw, 77px); line-height: .99; margin: 20px 0 22px; }
+    h2 { font-size: clamp(32px, 4vw, 49px); line-height: 1.08; margin-bottom: 15px; }
+    h3 { font-size: 25px; line-height: 1.15; margin-bottom: 10px; }
+    p { color: var(--muted); }
+    .section { padding: 92px 0; }
+    .section-head { max-width: 710px; margin-bottom: 38px; }
+    .section-head p { max-width: 620px; font-size: 16px; margin-bottom: 0; }
+    .topline { height: 5px; background: var(--clay); }
+    header { position: sticky; top: 0; z-index: 50; background: rgba(243,247,239,.96); border-bottom: 1px solid rgba(83,104,78,.14); backdrop-filter: blur(12px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; min-width: 195px; }
+    .brand-mark { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--forest); color: var(--forest); font-family: var(--serif); font-size: 25px; position: relative; }
+    .brand-mark::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(83,104,78,.38); border-radius: 50%; }
+    .brand-name { font-family: var(--serif); font-size: 23px; line-height: .95; color: var(--forest); letter-spacing: -.04em; }
+    .brand-name small { display: block; font-family: var(--sans); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 5px; }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { font-size: 12px; font-weight: 700; color: #4d574e; transition: color .2s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--clay); }
+    .nav-cta { padding: 11px 17px; background: var(--forest); color: var(--white) !important; border-radius: 3px; letter-spacing: .02em; }
+    .nav-cta:hover { background: var(--clay); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; color: var(--forest); width: 42px; height: 42px; border-radius: 50%; cursor: pointer; }
+    .hero { padding: 64px 0 74px; overflow: hidden; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 42px; align-items: center; }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero h1 em { color: var(--clay); font-style: italic; }
+    .hero-lead { max-width: 585px; font-size: 17px; color: #626b61; line-height: 1.75; }
+    .hero-actions { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 19px; border: 1px solid var(--forest); background: var(--forest); color: var(--white); font-weight: 700; font-size: 12px; letter-spacing: .04em; border-radius: 3px; transition: transform .2s, background .2s, border-color .2s; cursor: pointer; }
+    .btn:hover { background: var(--clay); border-color: var(--clay); transform: translateY(-2px); }
+    .btn-secondary { background: transparent; color: var(--forest); }
+    .btn-secondary:hover { color: var(--white); }
+    .btn-light { background: var(--paper); color: var(--forest); border-color: var(--paper); }
+    .btn-light:hover { background: var(--clay-light); border-color: var(--clay-light); color: var(--forest); }
+    .hero-note { margin-top: 28px; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 11px; }
+    .hero-note span { display: inline-block; width: 7px; height: 7px; background: var(--clay); border-radius: 50%; }
+    .hero-art { position: relative; min-height: 440px; background: #e5eddf; border-radius: 48% 48% 3px 3px; overflow: hidden; box-shadow: var(--shadow); }
+    .hero-art svg { width: 100%; height: 100%; position: absolute; inset: 0; }
+    .art-label { position: absolute; left: 24px; bottom: 23px; background: var(--paper); padding: 13px 16px; max-width: 215px; box-shadow: 0 8px 22px rgba(30,45,35,.08); }
+    .art-label b { display: block; font-family: var(--serif); font-size: 18px; color: var(--forest); font-weight: 400; }
+    .art-label span { color: var(--muted); font-size: 10px; }
+    .hero-side-note { position: absolute; right: -22px; top: 65px; transform: rotate(90deg); transform-origin: right; font-size: 10px; text-transform: uppercase; letter-spacing: .18em; color: #647264; }
+    .stats-band { background: var(--forest); color: var(--white); padding: 26px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+    .stat { border-right: 1px solid rgba(255,255,255,.2); padding: 2px 22px 2px 0; }
+    .stat:last-child { border: 0; }
+    .stat strong { display: block; font-family: var(--serif); font-size: 33px; line-height: 1.1; font-weight: 400; color: #f4e7d7; }
+    .stat span { display: block; color: #d6ded3; font-size: 11px; margin-top: 6px; }
+    .stat small { display: block; color: #aebbad; font-size: 9px; margin-top: 3px; }
+    .about { background: var(--paper); }
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 75px; align-items: start; }
+    .about-aside { background: var(--sage); padding: 33px; position: relative; min-height: 285px; }
+    .about-aside:after { content: ""; width: 76px; height: 76px; border: 1px solid rgba(83,104,78,.38); border-radius: 50%; position: absolute; right: 22px; bottom: 22px; }
+    .about-aside .big-number { font-family: var(--serif); font-size: 68px; color: var(--forest); line-height: 1; }
+    .about-aside p { max-width: 230px; font-size: 13px; color: #536354; }
+    .about-copy p { font-size: 15px; }
+    .about-points { list-style: none; padding: 0; margin: 23px 0 0; display: grid; gap: 13px; }
+    .about-points li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; color: #4e5b50; }
+    .check { display: grid; place-items: center; width: 21px; height: 21px; border-radius: 50%; background: var(--sage); color: var(--forest); flex: none; font-size: 12px; font-weight: 700; }
+    .tracks { background: #edf3e9; }
+    .track-tools { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 25px; flex-wrap: wrap; }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn { border: 1px solid #c9c8bc; background: transparent; padding: 9px 13px; border-radius: 30px; font-size: 11px; color: #566055; cursor: pointer; }
+    .filter-btn.active, .filter-btn:hover { background: var(--forest); color: var(--white); border-color: var(--forest); }
+    .search-box { position: relative; min-width: 235px; }
+    .search-box input { width: 100%; padding: 11px 14px 11px 38px; border: 1px solid #d2cec2; background: var(--paper); outline: none; border-radius: 3px; color: var(--ink); font-size: 12px; }
+    .search-box input:focus { border-color: var(--forest); box-shadow: 0 0 0 3px rgba(83,104,78,.09); }
+    .search-box svg { position: absolute; left: 13px; top: 11px; color: var(--muted); }
+    .track-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .track-card { background: var(--paper); border: 1px solid #e1ddd2; min-height: 100%; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .track-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .track-visual { height: 180px; position: relative; overflow: hidden; }
+    .track-visual img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .track-number { position: absolute; top: 15px; left: 16px; background: var(--paper); color: var(--forest); font-size: 10px; letter-spacing: .1em; padding: 6px 9px; }
+    .track-body { padding: 23px 23px 25px; display: flex; flex-direction: column; flex: 1; }
+    .track-body .location { color: var(--clay); text-transform: uppercase; letter-spacing: .13em; font-size: 9px; font-weight: 700; margin-bottom: 9px; }
+    .track-body p { font-size: 13px; margin-bottom: 16px; }
+    .tag-list { display: flex; gap: 6px; flex-wrap: wrap; margin: auto 0 17px; }
+    .tag { padding: 5px 8px; background: #eeeee5; color: #5e6c5e; font-size: 9px; border-radius: 2px; }
+    .text-link { color: var(--forest); font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--clay); width: fit-content; padding-bottom: 4px; }
+    .network { background: var(--paper); }
+    .network-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .network-diagram { padding: 28px; background: var(--cream); border: 1px solid var(--line); }
+    .hub-node { background: var(--forest); color: var(--white); padding: 17px 20px; text-align: center; }
+    .hub-node strong { font-family: var(--serif); font-size: 22px; font-weight: 400; display: block; }
+    .hub-node small { color: #d7e0d4; font-size: 10px; }
+    .node-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; position: relative; }
+    .node { border: 1px solid #c7ccbe; background: #e5e9df; padding: 13px 8px; text-align: center; position: relative; }
+    .node strong { display: block; color: var(--forest); font-family: var(--serif); font-size: 17px; font-weight: 400; }
+    .node small { font-size: 9px; color: #647060; }
+    .tefa-strip { margin-top: 23px; padding: 15px; border: 1px dashed #b3b9ac; background: #f8f6ee; }
+    .tefa-strip b { display: block; font-family: var(--serif); color: var(--forest); font-size: 19px; font-weight: 400; }
+    .tefa-strip span { color: var(--muted); font-size: 10px; }
+    .network-copy p { font-size: 14px; }
+    .site-list { display: grid; gap: 12px; margin-top: 23px; }
+    .site-item { display: grid; grid-template-columns: 40px 1fr; gap: 13px; align-items: center; }
+    .site-icon { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line); color: var(--clay); border-radius: 50%; line-height: 1; text-align: center; flex: none; font-size: 11px; }
+    .site-item strong { font-family: var(--serif); font-size: 17px; font-weight: 400; color: var(--forest); display: block; }
+    .site-item > div span { display: block; color: var(--muted); font-size: 11px; }
+    .notice { font-size: 10px !important; background: #f5eee3; padding: 12px 14px; border-left: 3px solid var(--clay); margin-top: 18px; }
+    .tefa { background: var(--sage); }
+    .tefa-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .tefa-card { background: var(--paper); display: grid; grid-template-columns: .8fr 1.2fr; min-height: 290px; }
+    .tefa-art { background: #dce8d8; display: grid; place-items: center; padding: 20px; }
+    .tefa-art img { width: 100%; max-width: 230px; max-height: 210px; height: 100%; object-fit: contain; }
+    .tefa-copy { padding: 27px; }
+    .tefa-copy .school { color: var(--clay); font-size: 9px; text-transform: uppercase; font-weight: 700; letter-spacing: .13em; }
+    .tefa-copy p { font-size: 12px; }
+    .tefa-copy ul { padding-left: 18px; margin-bottom: 0; color: #5b655a; font-size: 11px; }
+    .work { background: var(--forest); color: var(--white); }
+    .work .eyebrow { color: #dfaa8c; }
+    .work h2 { color: var(--white); }
+    .work p { color: #d3ddd2; }
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .work-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .work-card { padding: 24px 20px; border: 1px solid rgba(255,255,255,.22); min-height: 170px; }
+    .work-card svg { color: #e2b99f; margin-bottom: 24px; }
+    .work-card strong { display: block; font-family: var(--serif); font-size: 19px; font-weight: 400; color: #fff7ec; }
+    .work-card span { color: #c4d0c3; font-size: 10px; display: block; margin-top: 6px; }
+    .work-links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 23px; }
+    .partner { background: var(--cream); }
+    .partner-box { display: grid; grid-template-columns: 1fr auto; gap: 35px; align-items: center; background: var(--clay-light); padding: 43px 48px; }
+    .partner-box h2 { font-size: clamp(29px,3.3vw,41px); color: var(--forest); margin-bottom: 9px; }
+    .partner-box p { max-width: 650px; color: #5e5d51; margin: 0; font-size: 13px; }
+
+    .academy-promo { background: #e6eee1; }
+    .academy-promo-grid { display: grid; grid-template-columns: 1fr .9fr; gap: 58px; align-items: center; }
+    .academy-promo h2 { max-width: 620px; }
+    .academy-promo p { max-width: 590px; font-size: 14px; margin-bottom: 24px; }
+    .academy-promo-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .academy-promo-cards > div { padding: 21px; min-height: 130px; background: #fbfcf8; border: 1px solid #d5dfd0; }
+    .academy-promo-cards > div:first-child { grid-row: span 2; min-height: 272px; background: #53684e; color: #fffef9; display: flex; flex-direction: column; justify-content: space-between; }
+    .academy-promo-cards b { display: block; font-family: var(--serif); font-weight: 400; font-size: 20px; color: var(--forest); }
+    .academy-promo-cards small { display: block; color: var(--muted); font-size: 10px; margin-top: 5px; }
+    .academy-promo-cards > div:first-child b { color: #fff8ed; font-size: 25px; }
+    .academy-promo-cards > div:first-child small { color: #d9e0d4; }
+    .promo-icon { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid #b7c9ad; color: var(--clay); font-family: var(--serif); font-size: 12px; margin-bottom: 17px; }
+    .academy-promo-cards > div:first-child .promo-icon { color: #f1cbb5; border-color: rgba(255,255,255,.35); }
+
+    .faq { background: var(--paper); }
+    .faq-grid { display: grid; grid-template-columns: .75fr 1.25fr; gap: 65px; }
+    .faq-list details { border-bottom: 1px solid var(--line); padding: 17px 0; }
+    .faq-list summary { cursor: pointer; color: var(--forest); font-family: var(--serif); font-size: 19px; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+    .faq-list summary::-webkit-details-marker { display:none; }
+    .faq-list summary:after { content: "+"; color: var(--clay); font-family: var(--sans); font-size: 20px; }
+    .faq-list details[open] summary:after { content: "−"; }
+    .faq-list p { font-size: 12px; margin: 12px 0 2px; max-width: 650px; }
+    footer { background: #354735; color: #f5f0e6; padding: 48px 0 24px; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr .8fr .8fr; gap: 50px; padding-bottom: 38px; }
+    footer .brand-name { color: #fff8ed; }
+    footer .brand-name small { color: #bac7b9; }
+    footer p { color: #bdc7bc; font-size: 12px; max-width: 345px; margin-top: 17px; }
+    footer h4 { font-family: var(--serif); font-weight: 400; color: #f6e7d9; font-size: 18px; margin-bottom: 13px; }
+    footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 9px; }
+    footer li, footer a { color: #bdc7bc; font-size: 11px; }
+    footer a:hover { color: #e6b295; }
+    .footer-bottom { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid rgba(255,255,255,.15); padding-top: 18px; color: #95a295; font-size: 10px; }
+    .prototype-note { color: #b7c2b5; }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translate(-50%, 20px); background: var(--forest); color: white; padding: 12px 17px; font-size: 12px; border-radius: 3px; box-shadow: var(--shadow); opacity: 0; pointer-events: none; transition: .25s; z-index: 100; }
+    .toast.show { opacity: 1; transform: translate(-50%,0); }
+    .empty-state { grid-column: 1/-1; background: var(--paper); border: 1px dashed var(--line); padding: 35px; text-align: center; color: var(--muted); font-size: 13px; }
+    @media (max-width: 900px) {
+      .nav-links { gap: 15px; }
+      .nav-links a { font-size: 11px; }
+      .hero-grid { gap: 25px; }
+      .hero-art { min-height: 390px; }
+      .about-grid, .network-grid, .work-grid { gap: 35px; }
+      .tefa-card { grid-template-columns: 1fr; }
+      .tefa-art { min-height: 145px; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(var(--content), calc(100% - 32px)); }
+      .nav { min-height: 68px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links { position: absolute; top: 68px; left: 0; right: 0; display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 8px 16px 16px; background: var(--cream); border-bottom: 1px solid var(--line); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 13px 7px; border-bottom: 1px solid rgba(83,104,78,.09); }
+      .nav-links .nav-cta { margin-top: 10px; text-align: center; }
+      .hero { padding: 43px 0 54px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-art { min-height: 335px; margin: 0 12px; }
+      .hero-side-note { display: none; }
+      .hero-lead { font-size: 15px; }
+      .stats-grid { grid-template-columns: repeat(2,1fr); row-gap: 22px; }
+      .stat:nth-child(2) { border: 0; }
+      .stat strong { font-size: 29px; }
+      .section { padding: 68px 0; }
+      .about-grid, .network-grid, .work-grid, .faq-grid, .academy-promo-grid { grid-template-columns: 1fr; gap: 29px; }
+      .about-aside { min-height: 220px; }
+      .track-grid { grid-template-columns: 1fr; }
+      .track-visual { height: 190px; }
+      .search-box { width: 100%; }
+      .tefa-grid { grid-template-columns: 1fr; }
+      .tefa-card { grid-template-columns: .75fr 1.25fr; }
+      .tefa-art { min-height: 220px; }
+      .partner-box { grid-template-columns: 1fr; padding: 30px 25px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px 25px; }
+      .footer-grid > :first-child { grid-column: 1/-1; }
+      .footer-bottom { flex-direction: column; }
+    }
+    @media (max-width: 460px) {
+      h1 { font-size: 46px; }
+      h2 { font-size: 35px; }
+      .tefa-card { grid-template-columns: 1fr; }
+      .tefa-art { min-height: 145px; }
+      .work-cards { grid-template-columns: 1fr 1fr; }
+      .node-grid { gap: 5px; }
+      .node strong { font-size: 15px; }
+      .node small { font-size: 8px; }
+      .network-diagram { padding: 17px; }
+    }
+
+    /* Gambar utama dan semua gambar konten dapat diganti lewat folder assets/images. */
+    .hero-image { width: 100%; height: 100%; position: absolute; inset: 0; display: block; object-fit: cover; }
+    .track-card[hidden] { display: none !important; }
+    .track-grid.is-filtered { grid-template-columns: minmax(0, 1fr); }
+    .track-grid.is-filtered .track-card { display: grid; grid-template-columns: minmax(250px, .78fr) 1.22fr; min-height: 330px; }
+    .track-grid.is-filtered .track-visual { height: 100%; min-height: 330px; }
+    .track-grid.is-filtered .track-body { padding: 30px 34px; }
+    .track-grid.is-filtered .tag-list { margin: 8px 0 14px; }
+    .track-detail { display: none; margin: 3px 0 20px; padding: 17px 18px; background: #f0f5ec; border-left: 3px solid var(--clay); }
+    .track-grid.is-filtered .track-detail { display: block; }
+    .track-detail strong { display: block; margin-bottom: 8px; color: var(--forest); font-family: var(--serif); font-weight: 400; font-size: 17px; }
+    .track-detail ul { margin: 0; padding-left: 18px; color: #647061; font-size: 12px; }
+    .track-detail li + li { margin-top: 5px; }
+    .filter-btn:focus-visible { outline: 2px solid var(--clay); outline-offset: 3px; }
+    .network-connectors { height: 66px; margin: 0; position: relative; }
+    .network-connectors svg { display: block; width: 100%; height: 100%; overflow: visible; }
+    .network-connectors path { fill: none; stroke: #91a18b; stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+    .site-item > div span { display: block; color: var(--muted); font-size: 11px; }
+    @media (max-width: 720px) {
+      .track-grid.is-filtered .track-card { grid-template-columns: 1fr; }
+      .track-grid.is-filtered .track-visual { height: 210px; min-height: 210px; }
+      .track-grid.is-filtered .track-body { padding: 23px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *,*::before,*::after { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#beranda" aria-label="GELORA Beranda">
+        <span class="brand-mark">G</span>
+        <span class="brand-name">GELORA<small>Banjarnegara</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#pelatihan">Pelatihan</a>
+        <a href="./akademi.html" target="_blank" rel="noopener" referrerpolicy="strict-origin-when-cross-origin">Akademi Online</a>
+        <a href="#jaringan">Lokasi</a>
+        <a href="#tefa">TEFA</a>
+        <a href="#peluang">Peluang Kerja</a>
+        <a href="#kemitraan" class="nav-cta">Bermitra</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="beranda">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Jejaring vokasi Banjarnegara</span>
+          <h1>Keterampilan<br>untuk masa<br><em>depan.</em></h1>
+          <p class="hero-lead">GELORA menghubungkan pelatihan kerja, pendidikan vokasi, dan dunia usaha untuk mengembangkan keterampilan berbasis potensi agroindustri Kabupaten Banjarnegara.</p>
+          <div class="hero-actions">
+            <a href="#pelatihan" class="btn">Jelajahi Pelatihan <span aria-hidden="true">↗</span></a>
+            <a href="./akademi.html" class="btn btn-secondary" target="_blank" rel="noopener" referrerpolicy="strict-origin-when-cross-origin">Belajar Online ↗</a>
+            <a href="#jaringan" class="btn btn-secondary">Lihat Jaringan</a>
+          </div>
+          <div class="hero-note"><span></span> Menguatkan potensi lokal melalui keterampilan dan kolaborasi.</div>
+        </div>
+        <div class="hero-art" aria-label="Ilustrasi lanskap pertanian Banjarnegara">
+          <img class="hero-image" src="assets/images/foto-utama.jpg" alt="Ilustrasi lanskap pertanian Banjarnegara">
+          <div class="hero-side-note">Potensi lokal · keterampilan · kesempatan</div>
+          <div class="art-label"><b>Belajar dari potensi daerah.</b><span>Hortikultura · Kopi · Teh</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-band" aria-label="Struktur jaringan GELORA">
+      <div class="container stats-grid">
+        <div class="stat"><strong>1</strong><span>Pusat pelatihan / BLK hub</span><small>BLK Klampok</small></div>
+        <div class="stat"><strong>3</strong><span>Simpul pelatihan spesialisasi</span><small>Batur · Pagentan · Bedana</small></div>
+        <div class="stat"><strong>2</strong><span>Teaching Factory di SMK</span><small>Wanayasa · Mandiraja</small></div>
+        <div class="stat"><strong>3</strong><span>Klaster agroindustri</span><small>Hortikultura · Kopi · Teh</small></div>
+      </div>
+    </section>
+
+    <section class="section about" id="tentang">
+      <div class="container about-grid">
+        <div class="about-aside">
+          <span class="eyebrow">Tentang program</span>
+          <div class="big-number">G.</div>
+          <h3>Gerakan Edukasi dan Layanan Optimalisasi Keterampilan</h3>
+          <p>Jejaring pelatihan kerja, pendidikan vokasi, dan dunia usaha yang saling terintegrasi.</p>
+        </div>
+        <div class="about-copy">
+          <span class="eyebrow">Menghubungkan keterampilan dengan kebutuhan daerah</span>
+          <h2>Pelatihan yang dekat dengan potensi, dunia kerja, dan masyarakat.</h2>
+          <p>GELORA Banjarnegara dirancang sebagai jaringan penguatan pendidikan vokasi dan layanan pelatihan keterampilan. Program ini menghubungkan BLK Klampok sebagai pusat pelatihan, tiga simpul pelatihan spesialisasi, dua Teaching Factory di SMK, sertifikasi kompetensi, serta kemitraan dengan dunia usaha lokal.</p>
+          <p>Sasarannya meliputi masyarakat, pencari kerja, kelompok tani, UMKM, dan peserta lain yang membutuhkan peningkatan keterampilan. Pengembangan jaringan mengutamakan pemanfaatan fasilitas eksisting agar layanan pelatihan lebih dekat dengan wilayah dan komoditas unggulan.</p>
+          <ul class="about-points">
+            <li><span class="check">✓</span><span>Mengembangkan keterampilan yang sesuai dengan kebutuhan industri pengolahan hasil pertanian.</span></li>
+            <li><span class="check">✓</span><span>Menghubungkan pelatihan dengan praktik produksi, sertifikasi, magang, dan kesempatan kerja.</span></li>
+            <li><span class="check">✓</span><span>Mengoptimalkan fasilitas BLK, SMK, koperasi, dan UMKM yang telah tersedia.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tracks" id="pelatihan">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Arah pengembangan kompetensi</span>
+          <h2>Pelatihan yang berangkat dari potensi lokal.</h2>
+          <p>Jelajahi tiga klaster kompetensi yang direncanakan dalam jaringan GELORA. Materi berikut merupakan fokus pengembangan pelatihan, bukan pengumuman kelas yang sedang dibuka.</p>
+        </div>
+        <div class="track-tools">
+          <div class="filter-row" role="group" aria-label="Filter klaster pelatihan">
+            <button class="filter-btn active" data-filter="all" aria-pressed="true">Semua klaster</button>
+            <button class="filter-btn" data-filter="hortikultura" aria-pressed="false">Hortikultura</button>
+            <button class="filter-btn" data-filter="kopi" aria-pressed="false">Kopi</button>
+            <button class="filter-btn" data-filter="teh" aria-pressed="false">Teh</button>
+          </div>
+          <label class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+            <input id="trackSearch" type="search" placeholder="Cari kompetensi…" aria-label="Cari kompetensi pelatihan">
+          </label>
+        </div>
+        <div class="track-grid" id="trackGrid">
+          <article class="track-card" data-category="hortikultura" data-search="hortikultura pascapanen sortasi grading diversifikasi produk pengemasan mutu batur">
+            <div class="track-visual">
+              <img src="assets/images/foto-hortikultura.jpg" alt="Lanskap kebun hortikultura" loading="lazy">
+              <span class="track-number">KLASTER 01</span>
+            </div>
+            <div class="track-body">
+              <span class="location">Simpul Batur · Hortikultura</span>
+              <h3>Pengolahan Hortikultura</h3>
+              <p>Penguatan pengetahuan pascapanen dan diversifikasi produk hortikultura, termasuk sortasi, pengemasan, dan pemasaran.</p>
+              <div class="tag-list"><span class="tag">Pascapanen</span><span class="tag">Sortasi & grading</span><span class="tag">Diversifikasi</span><span class="tag">Pengemasan</span></div>
+              <div class="track-detail"><strong>Fokus pengembangan kompetensi</strong><ul><li>Penanganan pascapanen, sortasi, dan grading komoditas hortikultura.</li><li>Diversifikasi hasil menjadi produk olahan bernilai tambah.</li><li>Pengemasan, pelabelan, pengendalian mutu, dan kesiapan pemasaran.</li><li>Rumah Display UPLAND menjadi titik pengembangan dan display; praktik produksi dapat dikolaborasikan dengan UMKM atau kelompok produsen sesuai kesiapan fasilitas.</li></ul></div>
+              <a class="text-link" href="#jaringan">Lihat lokasi simpul <span>↗</span></a>
+            </div>
+          </article>
+          <article class="track-card" data-category="kopi" data-search="kopi pascapanen pengolahan sortasi pengeringan roasting mutu pagentan koperasi">
+            <div class="track-visual">
+              <img src="assets/images/foto-kopi.jpg" alt="Biji kopi" loading="lazy">
+              <span class="track-number">KLASTER 02</span>
+            </div>
+            <div class="track-body">
+              <span class="location">Simpul Pagentan · Kopi</span>
+              <h3>Pascapanen dan Pengolahan Kopi</h3>
+              <p>Penguatan keterampilan penanganan pascapanen, pengolahan, pengendalian mutu, dan pengembangan produk kopi.</p>
+              <div class="tag-list"><span class="tag">Pascapanen</span><span class="tag">Pengolahan</span><span class="tag">Kendali mutu</span><span class="tag">Produk kopi</span></div>
+              <div class="track-detail"><strong>Fokus pengembangan kompetensi</strong><ul><li>Penanganan pascapanen dan tahapan pengolahan kopi.</li><li>Pengeringan, sortasi, serta pengendalian mutu bahan dan produk.</li><li>Pengembangan produk kopi dan pengemasan sesuai standar yang ditetapkan.</li><li>Simpul Pagentan terhubung dengan Koperasi Produsen Page Land Farm; kondisi bangunan dan peralatan perlu diverifikasi sebelum praktik.</li></ul></div>
+              <a class="text-link" href="#jaringan">Lihat lokasi simpul <span>↗</span></a>
+            </div>
+          </article>
+          <article class="track-card" data-category="teh" data-search="teh pengolahan daun teh mutu open top roller rotary dryer pengemasan bedana">
+            <div class="track-visual">
+              <img src="assets/images/foto-teh.jpg" alt="Daun teh" loading="lazy">
+              <span class="track-number">KLASTER 03</span>
+            </div>
+            <div class="track-body">
+              <span class="location">Simpul Bedana · Teh</span>
+              <h3>Pengolahan Teh</h3>
+              <p>Pengembangan keterampilan pengolahan teh, pengoperasian peralatan yang tersedia, pengendalian mutu, dan pengemasan produk.</p>
+              <div class="tag-list"><span class="tag">Pengolahan teh</span><span class="tag">Peralatan</span><span class="tag">Kendali mutu</span><span class="tag">Pengemasan</span></div>
+              <div class="track-detail"><strong>Fokus pengembangan kompetensi</strong><ul><li>Pengolahan daun teh dan pengoperasian peralatan sesuai prosedur.</li><li>Pengendalian mutu proses dan konsistensi hasil olahan.</li><li>Pengemasan dan pengembangan produk teh.</li><li>Rancangan simpul Bedana memanfaatkan Open Top Roller dan Rotary Dryer yang tercantum dalam draft; kelayakan fasilitas pendukung tetap perlu diperiksa.</li></ul></div>
+              <a class="text-link" href="#jaringan">Lihat lokasi simpul <span>↗</span></a>
+            </div>
+          </article>
+          <div class="empty-state" id="emptyTracks" hidden>Tidak ada klaster yang cocok dengan pencarian tersebut.</div>
+        </div>
+        <p class="notice">Informasi pelatihan pada halaman ini merupakan arah pengembangan kompetensi. Jadwal, durasi, kuota, persyaratan, dan pembukaan pendaftaran akan mengikuti kesiapan penyelenggara dan pengumuman resmi GELORA.</p>
+      </div>
+    </section>
+
+    <section class="section academy-promo" id="akademi-online">
+      <div class="container academy-promo-grid">
+        <div>
+          <span class="eyebrow">Belajar sebelum praktik</span>
+          <h2>Akademi GELORA: materi vokasi yang bisa dipelajari bertahap.</h2>
+          <p>Pelajari materi dasar melalui video, bahan bacaan, dan kuis mandiri. Setelah itu, lanjutkan praktik terarah bersama BLK Klampok, simpul pelatihan, dan TEFA mitra.</p>
+          <a class="btn" href="./akademi.html" target="_blank" rel="noopener" referrerpolicy="strict-origin-when-cross-origin">Jelajahi katalog kursus <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="academy-promo-cards" aria-label="Fitur Akademi GELORA">
+          <div><span class="promo-icon">01</span><b>Video pembelajaran</b><small>Referensi dan demonstrasi proses</small></div>
+          <div><span class="promo-icon">02</span><b>Bahan bacaan</b><small>Ringkasan materi dan sumber teknis</small></div>
+          <div><span class="promo-icon">03</span><b>Kuis & progres</b><small>Latihan mandiri dan catatan kemajuan</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section network" id="jaringan">
+      <div class="container network-grid">
+        <div class="network-diagram">
+          <div class="hub-node"><strong>BLK Klampok</strong><small>Pusat koordinasi dan pelatihan lintas klaster</small></div>
+          <div class="network-connectors" aria-hidden="true">
+            <svg viewBox="0 0 600 76" preserveAspectRatio="none">
+              <path d="M300 0 V24 H100 V76 M300 24 V76 M300 24 H500 V76" />
+            </svg>
+          </div>
+          <div class="node-grid">
+            <div class="node"><strong>Batur</strong><small>Hortikultura</small></div>
+            <div class="node"><strong>Pagentan</strong><small>Kopi</small></div>
+            <div class="node"><strong>Bedana</strong><small>Teh</small></div>
+          </div>
+          <div class="tefa-strip"><b>Didukung 2 Teaching Factory</b><span>SMKN 1 Wanayasa · SMKN 1 Mandiraja</span></div>
+          <p style="font-size:10px;margin:15px 0 0;color:#777d70">Diagram skematik hubungan layanan, bukan peta jarak atau lokasi geografis.</p>
+        </div>
+        <div class="network-copy">
+          <span class="eyebrow">Jaringan layanan</span>
+          <h2>Pelatihan lebih dekat dengan wilayah dan komoditas.</h2>
+          <p>GELORA tidak memusatkan seluruh pelatihan pada satu tempat. BLK Klampok berperan sebagai hub, sedangkan simpul pelatihan spesialisasi dikembangkan dengan memanfaatkan fasilitas dan mitra lokal.</p>
+          <div class="site-list">
+            <div class="site-item"><span class="site-icon">01</span><div><strong>Rumah Display UPLAND Batur</strong><span>Desa Sumberejo, Kecamatan Batur · Hortikultura</span></div></div>
+            <div class="site-item"><span class="site-icon">02</span><div><strong>Warehouse UPLAND Pagentan</strong><span>Terkait Koperasi Produsen Page Land Farm, Desa Kasmaran · Kopi</span></div></div>
+            <div class="site-item"><span class="site-icon">03</span><div><strong>UMKM Bedana Maju</strong><span>Desa Bedana, Kecamatan Kalibening · Teh</span></div></div>
+          </div>
+          <p class="notice">Catatan lokasi: diagram ini menunjukkan susunan jaringan rencana. Kesiapan bangunan, alat, sanitasi, kapasitas, dan titik operasional fasilitas perlu ditetapkan oleh pengelola sebelum kegiatan dibuka.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tefa" id="tefa">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Pembelajaran berbasis produksi</span>
+          <h2>Teaching Factory di lingkungan SMK.</h2>
+          <p>TEFA menjadi ruang pembelajaran dan produksi berbasis industri yang memperkuat jejaring pelatihan GELORA.</p>
+        </div>
+        <div class="tefa-grid">
+          <article class="tefa-card">
+            <div class="tefa-art">
+              <img src="assets/images/foto-tefa-wanayasa.jpg" alt="Ilustrasi unit produksi TEFA Wanayasa" loading="lazy">
+            </div>
+            <div class="tefa-copy">
+              <span class="school">TEFA 01 · Kecamatan Wanayasa</span>
+              <h3>SMKN 1 Wanayasa</h3>
+              <p>Pengembangan unit usaha Roti Rona melalui peningkatan mutu, pengemasan, dan peluang diversifikasi pangan berbasis komoditas lokal.</p>
+              <ul><li>Mengoptimalkan unit usaha yang telah berjalan.</li><li>Mengembangkan praktik produksi dan standar mutu.</li><li>Mendorong pemanfaatan bahan baku lokal secara bertahap.</li></ul>
+            </div>
+          </article>
+          <article class="tefa-card">
+            <div class="tefa-art" style="background:#e2ebdd">
+              <img src="assets/images/foto-tefa-mandiraja.jpg" alt="Ilustrasi ruang praktik TEFA Mandiraja" loading="lazy">
+            </div>
+            <div class="tefa-copy">
+              <span class="school">TEFA 02 · Kecamatan Mandiraja</span>
+              <h3>SMKN 1 Mandiraja</h3>
+              <p>Pengembangan unit pembelajaran dan produksi yang diselaraskan dengan kompetensi sekolah serta kebutuhan agroindustri daerah.</p>
+              <ul><li>Praktik kerja berbasis proses produksi.</li><li>Peningkatan keterampilan teknis dan mutu produk.</li><li>Penguatan kemitraan dengan pelaku usaha.</li></ul>
+            </div>
+          </article>
+        </div>
+        <p class="notice">Kondisi fasilitas dan kebutuhan peralatan TEFA masih mengikuti hasil pemeriksaan teknis dan rencana pengembangan sekolah. Informasi di halaman ini menjelaskan arah program, bukan klaim kapasitas produksi saat ini.</p>
+      </div>
+    </section>
+
+    <section class="section work" id="peluang">
+      <div class="container work-grid">
+        <div>
+          <span class="eyebrow">Dari pelatihan menuju kesempatan</span>
+          <h2>Keterampilan perlu terhubung dengan dunia kerja.</h2>
+          <p>GELORA dirancang untuk mempertemukan peserta pelatihan, lembaga vokasi, UMKM, koperasi, dan industri. Informasi peluang kerja dan layanan nasional dapat diakses melalui kanal ketenagakerjaan yang tersedia.</p>
+          <div class="work-links">
+            <a class="btn btn-light" href="https://skillhub.kemnaker.go.id/" target="_blank" rel="noopener">Skillhub Kemnaker ↗</a>
+            <a class="btn btn-secondary" style="border-color:rgba(255,255,255,.6);color:white" href="https://siapkerja.kemnaker.go.id/" target="_blank" rel="noopener">SIAPkerja ↗</a>
+          </div>
+        </div>
+        <div class="work-cards">
+          <div class="work-card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h18v13H3zM8 7V4h8v3M3 12h18M9 12v2h6v-2"/></svg><strong>Info Pelatihan</strong><span>Jadwal, kuota, persyaratan, dan lokasi pelatihan GELORA.</span></div>
+          <div class="work-card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 2-5 6-5s6 2 6 5M16 5h5m-2.5-2.5v5M17 14h4v6h-4z"/></svg><strong>Kesempatan Kerja</strong><span>Informasi lowongan dari mitra dan kanal resmi ketenagakerjaan.</span></div>
+          <div class="work-card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V8l8-4 8 4v12M8 20v-6h8v6M8 10h.01M12 10h.01M16 10h.01"/></svg><strong>Kemitraan Industri</strong><span>Kolaborasi pelatihan, magang, praktik, dan kebutuhan tenaga kerja.</span></div>
+          <div class="work-card"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19V5m0 14h17M7 15l4-4 3 2 5-7"/><path d="M16 6h3v3"/></svg><strong>Pengembangan Usaha</strong><span>Pendampingan keterampilan usaha dan pengembangan produk lokal.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section partner" id="kemitraan">
+      <div class="container">
+        <div class="partner-box">
+          <div>
+            <span class="eyebrow">Kolaborasi</span>
+            <h2>Bersama menguatkan ekosistem agroindustri daerah.</h2>
+            <p>GELORA membuka ruang kolaborasi dengan perusahaan, UMKM, koperasi, kelompok tani, lembaga pendidikan, dan mitra pelatihan untuk menyelaraskan kompetensi dengan kebutuhan dunia usaha.</p>
+          </div>
+          <a class="btn" href="https://siapkerja.kemnaker.go.id/" target="_blank" rel="noopener">Jelajahi SIAPkerja ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <div class="container faq-grid">
+        <div class="section-head" style="margin:0">
+          <span class="eyebrow">Informasi penting</span>
+          <h2>Yang perlu diketahui.</h2>
+          <p>Beberapa informasi layanan akan ditampilkan setelah penyelenggara, jadwal, dan mekanisme pendaftaran ditetapkan.</p>
+        </div>
+        <div class="faq-list">
+          <details><summary>Apakah pendaftaran pelatihan sudah dibuka?</summary><p>Website ini merupakan rancangan platform informasi GELORA. Jadwal dan pendaftaran pelatihan akan diumumkan setelah program dan penyelenggara menetapkan jadwal, kuota, persyaratan, serta lokasi kegiatan.</p></details>
+          <details><summary>Siapa yang dapat mengikuti pelatihan GELORA?</summary><p>Sasaran program mencakup masyarakat, pencari kerja, kelompok tani, UMKM, dan peserta lain sesuai persyaratan masing-masing pelatihan.</p></details>
+          <details><summary>Apakah semua pelatihan dilakukan secara online?</summary><p>Tidak. Materi informasi dapat diakses secara digital, tetapi kompetensi pengolahan hasil pertanian membutuhkan praktik langsung di BLK, simpul pelatihan, TEFA, atau fasilitas mitra yang sesuai.</p></details>
+          <details><summary>Apakah GELORA menyediakan sertifikasi BNSP?</summary><p>Program dirancang untuk memfasilitasi sertifikasi kompetensi melalui LSP dan asesor sesuai skema yang relevan. Jadwal dan skema sertifikasi akan mengikuti kesiapan lembaga sertifikasi.</p></details>
+          <details><summary>Bagaimana perusahaan atau UMKM dapat menjadi mitra?</summary><p>Perusahaan dan UMKM dapat dilibatkan dalam penyelarasan kebutuhan kompetensi, praktik kerja, pengembangan produk, pemagangan, pemasaran, dan penyerapan lulusan. Kanal kontak pengelola akan dicantumkan setelah ditetapkan.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="#beranda"><span class="brand-mark" style="border-color:#d7e0d4;color:#f5f0e6">G</span><span class="brand-name">GELORA<small>Banjarnegara</small></span></a>
+          <p>Gerakan Edukasi dan Layanan Optimalisasi Keterampilan. Jejaring pelatihan kerja, pendidikan vokasi, dan dunia usaha berbasis potensi agroindustri Kabupaten Banjarnegara.</p>
+        </div>
+        <div>
+          <h4>Jelajahi</h4>
+          <ul><li><a href="#tentang">Tentang GELORA</a></li><li><a href="#pelatihan">Program Pelatihan</a></li><li><a href="./akademi.html" target="_blank" rel="noopener" referrerpolicy="strict-origin-when-cross-origin">Akademi Online</a></li><li><a href="#jaringan">Lokasi Pelatihan</a></li><li><a href="#tefa">Teaching Factory</a></li></ul>
+        </div>
+        <div>
+          <h4>Layanan Digital</h4>
+          <ul><li><a href="https://skillhub.kemnaker.go.id/" target="_blank" rel="noopener">Skillhub Kemnaker ↗</a></li><li><a href="https://siapkerja.kemnaker.go.id/" target="_blank" rel="noopener">SIAPkerja ↗</a></li><li><a href="#peluang">Peluang Kerja GELORA</a></li><li><a href="#kemitraan">Kemitraan</a></li></ul>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> GELORA Banjarnegara · Rancangan Platform Informasi</span><span class="prototype-note">Prototipe website untuk kebutuhan perencanaan program. Bukan kanal pendaftaran resmi.</span></div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }));
+
+    const filterButtons = [...document.querySelectorAll('.filter-btn')];
+    const cards = [...document.querySelectorAll('.track-card')];
+    const search = document.getElementById('trackSearch');
+    const empty = document.getElementById('emptyTracks');
+    let activeFilter = 'all';
+    const trackGrid = document.getElementById('trackGrid');
+    function filterTracks() {
+      const q = search.value.trim().toLowerCase();
+      let shown = 0;
+      cards.forEach(card => {
+        const categoryMatch = activeFilter === 'all' || card.dataset.category === activeFilter;
+        const textMatch = !q || (card.dataset.search + ' ' + card.innerText).toLowerCase().includes(q);
+        const visible = categoryMatch && textMatch;
+        card.hidden = !visible;
+        card.setAttribute('aria-hidden', String(!visible));
+        if (visible) shown++;
+      });
+      trackGrid.classList.toggle('is-filtered', activeFilter !== 'all' && shown === 1);
+      empty.hidden = shown > 0;
+    }
+    filterButtons.forEach(btn => btn.addEventListener('click', () => {
+      filterButtons.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
+      activeFilter = btn.dataset.filter;
+      filterTracks();
+    }));
+    search.addEventListener('input', filterTracks);
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

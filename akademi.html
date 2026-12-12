@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#53684e">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="description" content="Akademi GELORA — pembelajaran daring vokasi berbasis potensi agroindustri Banjarnegara.">
+  <title>Akademi GELORA — Belajar, Praktik, Bertumbuh</title>
+  <style>
+    :root {
+      --forest:#53684e; --forest-dark:#354735; --forest-soft:#71846a;
+      --cream:#f3f7ef; --paper:#fffef9; --sage:#e2ebdd; --sage-2:#c7d5c0;
+      --clay:#a77758; --clay-light:#ecdfd0; --ink:#29342a; --muted:#6f796c;
+      --line:#d7e0d3; --sand:#f6f0e5; --serif:Georgia,"Palatino Linotype","Book Antiqua",serif;
+      --sans:Arial,Helvetica,sans-serif; --shadow:0 18px 45px rgba(36,48,39,.09); --max:1180px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6}
+    a{color:inherit;text-decoration:none} button,input{font:inherit} button{cursor:pointer}
+    .container{width:min(var(--max),calc(100% - 42px));margin:auto}
+    .topline{height:5px;background:var(--clay)}
+    header{position:sticky;top:0;z-index:60;background:rgba(243,247,239,.96);border-bottom:1px solid rgba(83,104,78,.16);backdrop-filter:blur(12px)}
+    .nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:11px;color:var(--forest)}
+    .brand-mark{height:42px;width:42px;border:1px solid var(--forest);border-radius:50%;display:grid;place-items:center;font:25px var(--serif);position:relative}
+    .brand-mark:after{content:"";position:absolute;inset:5px;border:1px solid #a8b7a2;border-radius:50%}
+    .brand-name{font:23px/1 var(--serif);letter-spacing:-.04em}.brand-name small{display:block;font:9px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+    .nav-right{display:flex;align-items:center;gap:24px}.nav-right a{font-size:12px;font-weight:700;color:#4d574e}.nav-right a:hover{color:var(--clay)}
+    .nav-right .nav-primary{background:var(--forest);color:white;padding:10px 15px;border-radius:3px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--clay);font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .eyebrow:before{content:"";height:1px;width:23px;background:currentColor}
+    h1,h2,h3,h4{font-family:var(--serif);font-weight:400;letter-spacing:-.035em;margin-top:0}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.02;margin:17px 0}
+    h2{font-size:clamp(30px,4vw,45px);line-height:1.1;margin:12px 0}
+    h3{font-size:25px;line-height:1.15;margin-bottom:8px}
+    p{color:var(--muted)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 17px;border:1px solid var(--forest);background:var(--forest);color:white;font-size:12px;font-weight:700;border-radius:3px;transition:.2s}
+    .btn:hover{background:var(--clay);border-color:var(--clay);transform:translateY(-1px)}
+    .btn-outline{background:transparent;color:var(--forest)}.btn-outline:hover{color:white}
+    .btn-small{padding:9px 12px;font-size:11px}
+    .hero{padding:54px 0 36px;background:linear-gradient(115deg,#edf3e9 0%,#f6f5ec 65%,#efe5d8 100%)}
+    .hero-grid{display:grid;grid-template-columns:1.16fr .84fr;gap:55px;align-items:center}
+    .hero p{max-width:660px;font-size:15px;line-height:1.8;margin-bottom:22px}
+    .hero-actions{display:flex;gap:11px;flex-wrap:wrap}
+    .hero-card{padding:26px;background:var(--forest);color:white;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero-card:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:-58px;top:-55px;box-shadow:0 0 0 18px rgba(255,255,255,.035),0 0 0 38px rgba(255,255,255,.025)}
+    .hero-card h3{color:#fff8ed;position:relative;z-index:1}.hero-card p{color:#d9e1d6;font-size:12px;position:relative;z-index:1}
+    .hero-card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;position:relative;z-index:1;margin-top:22px}
+    .hero-stat{border-top:1px solid rgba(255,255,255,.24);padding-top:12px}.hero-stat b{display:block;font:27px var(--serif);color:#f0cdb6}.hero-stat span{font-size:9px;color:#d3ddd2}
+    .note-bar{background:#f8f4eb;border-bottom:1px solid var(--line);padding:11px 0}.note-bar p{font-size:11px;margin:0;color:#666d5f}.note-bar strong{color:var(--forest)}
+    .section{padding:67px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:27px}.section-head p{max-width:580px;font-size:13px;margin-bottom:0}
+    .progress-overview{display:grid;grid-template-columns:1.15fr .85fr;gap:15px;margin-top:-4px;margin-bottom:38px}
+    .resume-card,.progress-card{background:var(--paper);border:1px solid var(--line);padding:21px 23px}
+    .resume-card{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#e4ecdf}
+    .resume-card h3{font-size:21px;color:var(--forest);margin:0 0 3px}.resume-card p{font-size:11px;margin:0}.resume-empty{opacity:.8}
+    .progress-title{display:flex;justify-content:space-between;gap:15px;font-size:11px;font-weight:700;color:var(--forest)}
+    .progress-metrics{display:flex;gap:18px;margin-top:12px}.metric strong{font:23px var(--serif);color:var(--forest);display:block}.metric span{font-size:9px;color:var(--muted)}
+    .bar{height:6px;background:#e9ece4;border-radius:10px;overflow:hidden;margin-top:10px}.bar span{height:100%;display:block;background:var(--clay);width:0;transition:width .25s}
+    .catalog{background:#eff4eb}
+    .catalog-tools{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+    .filter-row{display:flex;gap:7px;flex-wrap:wrap}.filter-btn{border:1px solid #cbd4c6;background:transparent;border-radius:30px;padding:8px 12px;color:#566055;font-size:11px}
+    .filter-btn.active,.filter-btn:hover{background:var(--forest);border-color:var(--forest);color:white}
+    .search{min-width:250px;max-width:320px;width:100%;border:1px solid #d0d9cc;background:var(--paper);padding:11px 13px;font-size:12px;outline:none}
+    .search:focus{border-color:var(--forest);box-shadow:0 0 0 3px rgba(83,104,78,.09)}
+    .course-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+    .course-card{background:var(--paper);border:1px solid #dfe5da;display:flex;flex-direction:column;min-height:100%;transition:.2s;position:relative}
+    .course-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .course-cover{height:160px;position:relative;background:#dfe9da;overflow:hidden}.course-cover img{width:100%;height:100%;object-fit:cover;display:block}
+    .course-label{position:absolute;top:13px;left:13px;background:var(--paper);color:var(--forest);font-size:9px;letter-spacing:.09em;text-transform:uppercase;padding:6px 9px;font-weight:700}
+    .bookmark{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(255,254,249,.94);color:var(--forest);font-size:17px;line-height:1}
+    .bookmark.saved{background:var(--clay);border-color:var(--clay);color:white}
+    .course-body{padding:19px;display:flex;flex-direction:column;flex:1}
+    .course-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:var(--clay);text-transform:uppercase;letter-spacing:.1em;font-size:9px;font-weight:700;margin-bottom:9px}
+    .course-body h3{font-size:22px;color:var(--forest);margin-bottom:9px}.course-body p{font-size:12px;margin:0 0 15px;line-height:1.65}
+    .course-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;margin-bottom:13px}.chip{font-size:9px;color:#5c685a;background:#eff1e9;padding:5px 8px;border-radius:2px}
+    .course-progress{margin-bottom:13px}.course-progress span{font-size:9px;color:var(--muted);display:flex;justify-content:space-between}
+    .card-actions{display:flex;align-items:center;justify-content:space-between;gap:9px}.card-actions .btn{flex:1}
+    .empty{grid-column:1/-1;padding:38px;background:var(--paper);border:1px dashed var(--line);text-align:center;color:var(--muted);font-size:13px}
+
+    .pathways{background:#f7f7f0}
+    .path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .path-card{padding:22px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;min-height:230px}
+    .path-tag{font-size:9px;text-transform:uppercase;letter-spacing:.13em;font-weight:700;color:var(--clay)}
+    .path-card h3{font-size:22px;color:var(--forest);margin:12px 0 7px}
+    .path-card p{font-size:11px;margin:0 0 18px;line-height:1.65}
+    .path-card .btn{margin-top:auto;align-self:flex-start}
+    .path-card-wide{grid-column:span 3;background:#e5ede0;min-height:150px}
+    .path-card-wide p{max-width:720px}
+    .path-card.is-selected{outline:2px solid var(--clay);outline-offset:2px;background:#f2eadc}
+    .catalog-feedback{font-size:11px;color:var(--muted);margin:-7px 0 16px;padding:10px 13px;background:rgba(255,255,255,.55);border-left:2px solid var(--clay)}
+    .path-detail{margin-top:20px;padding:24px;background:#fffdf7;border:1px solid var(--line);box-shadow:0 10px 28px rgba(45,62,45,.06)}
+    .path-detail[hidden]{display:none}
+    .path-detail-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:17px}
+    .path-detail h3{font:30px var(--serif);color:var(--forest);margin:5px 0}
+    .path-detail p{font-size:12px;margin:0;color:var(--muted);max-width:740px}
+    .path-course-list{display:grid;gap:9px;margin:18px 0}
+    .path-course-row{display:grid;grid-template-columns:40px 1fr auto;gap:12px;align-items:center;padding:13px;background:#f6f6ef;border:1px solid var(--line)}
+    .path-course-number{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#e4ecdf;color:var(--forest);font:18px var(--serif)}
+    .path-course-row h4{font-size:13px;color:var(--forest);margin:0 0 3px}.path-course-row small{font-size:10px;color:var(--muted)}
+    .path-detail-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+    .path-detail-close{border:1px solid var(--line);background:transparent;color:var(--forest);padding:8px 12px;font-size:11px;cursor:pointer}
+    .how{background:var(--paper)}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:24px}
+    .how-card{border:1px solid var(--line);padding:23px;background:#fffefb}.how-num{font:30px var(--serif);color:var(--clay);display:block;margin-bottom:20px}.how-card h3{font-size:21px;color:var(--forest)}.how-card p{font-size:12px;margin-bottom:0}
+    .hybrid{padding:23px;background:#e7eee2;margin-top:17px;display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center}.hybrid h3{color:var(--forest);margin-bottom:7px}.hybrid p{font-size:12px;margin:0}.hybrid-steps{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.hybrid-steps span{background:var(--paper);padding:9px 12px;color:var(--forest);font-size:10px;font-weight:700}.hybrid-steps b{color:var(--clay)}
+    .learning-view{display:none;padding:35px 0 70px}.learning-view.active{display:block}.catalog-view.hidden{display:none}
+    .breadcrumb{font-size:11px;color:var(--muted);margin-bottom:16px}.breadcrumb button{border:0;background:none;color:var(--forest);font-weight:700;padding:0}
+    .course-heading{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:23px}.course-heading h2{font-size:35px;margin:5px 0}.course-heading p{font-size:12px;margin:0}
+    .course-layout{display:grid;grid-template-columns:285px 1fr;gap:17px;align-items:start}
+    .lesson-sidebar,.lesson-main{background:var(--paper);border:1px solid var(--line)}
+    .sidebar-top{padding:20px;border-bottom:1px solid var(--line);background:#f7f8f1}.sidebar-top b{font:18px var(--serif);color:var(--forest);display:block}.sidebar-top span{font-size:10px;color:var(--muted)}
+    .lesson-list{padding:10px}.lesson-item{display:flex;width:100%;align-items:flex-start;gap:10px;text-align:left;border:0;background:transparent;padding:12px 10px;color:var(--ink);border-bottom:1px solid #edf0e9}
+    .lesson-item.active{background:#e9f0e4}.lesson-item:last-child{border-bottom:0}
+    .lesson-dot{width:22px;height:22px;flex:none;border:1px solid #c8d4c0;border-radius:50%;display:grid;place-items:center;font-size:9px;color:var(--forest);margin-top:1px}
+    .lesson-item.done .lesson-dot{background:var(--forest);color:white;border-color:var(--forest)}
+    .lesson-item b{display:block;font-size:11px;line-height:1.35}.lesson-item small{display:block;font-size:9px;color:var(--muted);margin-top:4px}
+    .main-top{padding:22px 24px 16px}.main-top .eyebrow{font-size:9px}.main-top h3{font-size:27px;color:var(--forest);margin:7px 0}.main-top p{font-size:11px;margin:0}
+    .media-stage{background:#27352a;aspect-ratio:16/9;position:relative;display:grid;place-items:center;overflow:hidden}
+    .media-stage iframe,.media-stage video{width:100%;height:100%;border:0;display:block}.video-note{display:block;margin-top:5px;font-size:10px;color:var(--muted)}.media-placeholder{color:#f7f2e7;text-align:center;max-width:460px;padding:26px}.play-icon{width:58px;height:58px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center;font-size:22px;margin:0 auto 15px;color:#f3c9af}
+    .media-placeholder h4{font-size:21px;margin:0 0 6px}.media-placeholder p{font-size:11px;color:#d8e0d6;margin:0 0 13px}.media-placeholder code{font-size:10px;color:#f4d8c5;overflow-wrap:anywhere}
+    .media-caption{padding:9px 15px;background:#f6f3eb;border-bottom:1px solid var(--line);font-size:9px;color:var(--muted)}
+    .tabs{display:flex;gap:3px;overflow-x:auto;border-bottom:1px solid var(--line);padding:12px 16px 0;background:#fbfcf8}
+    .tab{border:0;background:transparent;padding:11px 13px;color:var(--muted);font-size:11px;font-weight:700;white-space:nowrap;border-bottom:2px solid transparent}
+    .tab.active{color:var(--forest);border-color:var(--clay)}
+    .tab-panel{padding:24px;min-height:270px}.tab-panel[hidden]{display:none}
+    .content-section{margin-bottom:22px}.content-section:last-child{margin-bottom:0}.content-section h4{font-size:20px;color:var(--forest);margin:0 0 7px}.content-section p{font-size:13px;margin:0 0 9px;line-height:1.75}.content-section ul{padding-left:19px;margin:8px 0;color:#556052;font-size:12px}.content-section li{margin:6px 0}
+    .resource-list{display:grid;gap:9px;margin-top:14px}.resource-link{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 15px;border:1px solid var(--line);font-size:11px;color:var(--forest);background:#fcfcf8;text-decoration:none;border-radius:10px;transition:border-color .18s ease,background .18s ease,transform .18s ease}.resource-link:hover{border-color:var(--clay);background:#fbf5ec;transform:translateY(-1px)}.resource-copy{display:grid;gap:5px;min-width:0}.resource-copy b{font-size:12px;line-height:1.45;color:var(--forest)}.resource-copy small{font-size:10px;line-height:1.55;color:var(--muted);font-weight:400}.resource-link span{color:var(--clay);font-weight:700;white-space:nowrap;font-size:10px;align-self:center}.media-caption a{display:inline-block;margin-top:2px}
+    .task-box{background:#f5f0e7;border-left:3px solid var(--clay);padding:18px}.task-box p{font-size:13px;color:#596254;margin:0}.task-box ul{font-size:12px;color:#596254}
+    .quiz-intro{font-size:11px;color:var(--muted);margin-bottom:18px}.question{padding:15px 0;border-bottom:1px solid var(--line)}.question:last-child{border-bottom:0}.question h4{font:700 13px var(--sans);color:var(--ink);margin:0 0 10px}.option{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#556052;padding:6px 0;cursor:pointer}.option input{margin-top:3px;accent-color:var(--forest)}
+    .quiz-result{margin-top:16px;padding:15px;background:#edf3e9;border-left:3px solid var(--forest)}.quiz-result strong{color:var(--forest)}.quiz-result p{font-size:11px;margin:5px 0}.answer-review{font-size:11px;color:#5c6659;margin-top:12px}.answer-review li{margin:7px 0}
+    .lesson-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 24px;background:#f7f8f2;border-top:1px solid var(--line);flex-wrap:wrap}.lesson-actions .muted{font-size:10px;color:var(--muted)}
+    .prototype-warning{font-size:10px;color:#6a665c;background:#f3eadc;border:1px solid #e5d5c1;padding:12px 14px;margin-top:18px}
+    footer{background:var(--forest-dark);color:#f6f0e6;padding:38px 0 21px}.footer-line{display:flex;justify-content:space-between;gap:20px;align-items:center}.footer-line p{color:#c3cec1;font-size:10px;margin:0}.footer-line a{font-size:11px;color:#f1d3bf}
+    .toast{position:fixed;z-index:100;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--forest-dark);color:white;padding:11px 16px;font-size:11px;transition:.25s;max-width:calc(100% - 30px);text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:900px){.hero-grid{gap:25px}.course-grid{grid-template-columns:repeat(2,1fr)}.course-layout{grid-template-columns:245px 1fr}.path-grid{grid-template-columns:repeat(2,1fr)}.path-card-wide{grid-column:span 2}.path-course-row{grid-template-columns:34px 1fr}.path-course-row .btn{grid-column:2;justify-self:start}.path-detail-head{display:block}.path-detail-close{margin-top:12px}}
+    @media(max-width:680px){.container{width:calc(100% - 30px)}.path-grid{grid-template-columns:1fr}.path-card-wide{grid-column:auto}.nav{height:66px}.nav-right{gap:12px}.nav-right a{font-size:10px}.nav-right a:nth-child(2){display:none}.hero{padding:40px 0 28px}.hero-grid,.progress-overview,.hybrid{grid-template-columns:1fr}.hero-card{padding:21px}.section{padding:50px 0}.section-head{display:block}.section-head p{margin-top:8px}.course-grid{grid-template-columns:1fr}.course-cover{height:185px}.course-heading{display:block}.course-heading h2{font-size:29px}.course-layout{grid-template-columns:1fr}.lesson-sidebar{order:0}.lesson-list{display:grid;grid-template-columns:1fr 1fr;gap:3px}.lesson-item{border:0}.lesson-main{order:1}.main-top,.tab-panel{padding:18px}.lesson-actions{padding:13px 17px}.how-grid{grid-template-columns:1fr}.footer-line{display:block}.footer-line p{margin-top:10px}.search{max-width:none}.catalog-tools{align-items:stretch}.filter-row{overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}.filter-btn{white-space:nowrap}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./index.html"><span class="brand-mark">G</span><span class="brand-name">GELORA<small>Akademi Banjarnegara</small></span></a>
+      <nav class="nav-right" aria-label="Navigasi akademi">
+        <a href="./index.html">Website utama</a>
+        <a href="#katalog">Katalog kursus</a>
+        <a href="#jalur-belajar">Jalur belajar</a>
+        <a href="#cara-belajar" class="nav-primary">Cara belajar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div id="catalogView" class="catalog-view">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <span class="eyebrow">Ruang belajar digital GELORA</span>
+            <h1>Belajar dari mana saja.<br><em style="color:var(--clay)">Praktik bersama.</em></h1>
+            <p>Akademi GELORA menyediakan pembelajaran mandiri untuk memperkuat pengetahuan sebelum praktik langsung. Pelajari video, ringkasan materi, bahan bacaan, kuis, dan tantangan praktik yang terhubung dengan klaster hortikultura, kopi, dan teh.</p>
+            <div class="hero-actions"><a class="btn" href="#katalog">Jelajahi kursus <span>↗</span></a><a class="btn btn-outline" href="#cara-belajar">Lihat alur belajar</a></div>
+          </div>
+          <aside class="hero-card">
+            <span class="eyebrow" style="color:#e8b99b">Belajar bertahap</span>
+            <h3>Pengetahuan daring, keterampilan nyata.</h3>
+            <p>Siapkan pemahaman melalui materi online, lalu asah kemampuan melalui demonstrasi dan praktik terarah di jejaring GELORA.</p>
+            <div class="hero-card-grid"><div class="hero-stat"><b>3</b><span>klaster lokal</span></div><div class="hero-stat"><b>8</b><span>kursus pengantar</span></div><div class="hero-stat"><b>24+</b><span>modul belajar</span></div></div>
+          </aside>
+        </div>
+      </section>
+      <div class="note-bar"><div class="container"><p><strong>Catatan prototipe:</strong> materi merupakan draft pembelajaran pengantar. Kurikulum operasional, standar kompetensi, kuota, jadwal, dan pengesahan instruktur perlu ditetapkan pengelola GELORA.</p></div></div>
+
+      <section class="section" style="padding-bottom:32px">
+        <div class="container progress-overview">
+          <div class="resume-card" id="resumeCard">
+            <div><span class="eyebrow">Lanjutkan perjalanan belajar</span><h3>Belum ada kursus yang dimulai.</h3><p>Pilih kursus di katalog untuk mulai belajar dan menyimpan progres di perangkat ini.</p></div>
+            <a class="btn btn-small" href="#katalog">Pilih kursus ↗</a>
+          </div>
+          <div class="progress-card">
+            <div class="progress-title"><span>Ringkasan belajar</span><span id="overallPercent">0% selesai</span></div>
+            <div class="bar"><span id="overallBar"></span></div>
+            <div class="progress-metrics"><div class="metric"><strong id="startedCount">0</strong><span>kursus dimulai</span></div><div class="metric"><strong id="doneCount">0</strong><span>kursus selesai</span></div><div class="metric"><strong id="lessonCount">0</strong><span>modul selesai</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section catalog" id="katalog">
+        <div class="container">
+          <div class="section-head"><div><span class="eyebrow">Pilih jalur kompetensi</span><h2>Katalog kursus.</h2></div><p>Mulai dari materi dasar, lanjut ke proses teknis, kemudian lengkapi dengan mutu produk dan keterampilan usaha. Kursus dapat dipelajari secara mandiri sebagai persiapan sebelum kegiatan praktik.</p></div>
+          <div class="catalog-tools">
+            <div class="filter-row" role="group" aria-label="Filter kursus">
+              <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Semua kursus</button>
+              <button type="button" class="filter-btn" data-filter="hortikultura" aria-pressed="false">Hortikultura</button>
+              <button type="button" class="filter-btn" data-filter="kopi" aria-pressed="false">Kopi</button>
+              <button type="button" class="filter-btn" data-filter="teh" aria-pressed="false">Teh</button>
+              <button type="button" class="filter-btn" data-filter="lintas" aria-pressed="false">Lintas klaster</button>
+              <button type="button" class="filter-btn" data-filter="saved" aria-pressed="false">Tersimpan ♡</button>
+            </div>
+            <input class="search" id="courseSearch" type="search" placeholder="Cari kursus atau kompetensi…" aria-label="Cari kursus">
+          </div>
+          <div class="catalog-feedback" id="catalogSummary" role="status" aria-live="polite">Menampilkan seluruh kursus GELORA.</div>
+          <div class="course-grid" id="courseGrid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="section pathways" id="jalur-belajar">
+        <div class="container">
+          <div class="section-head"><div><span class="eyebrow">Panduan memilih kursus</span><h2>Jalur belajar yang disarankan.</h2></div><p>Peserta dapat memilih satu jalur sesuai minat dan kebutuhan. Materi lintas klaster membantu melengkapi pengetahuan teknis dengan mutu, pengemasan, dan pengembangan usaha.</p></div>
+          <div class="path-grid">
+            <article class="path-card"><span class="path-tag">01 · Hortikultura</span><h3>Dari pascapanen ke produk olahan.</h3><p>Penanganan Pascapanen Hortikultura → Diversifikasi Produk Hortikultura → Pengemasan, Pelabelan, dan Identitas Produk.</p><button type="button" class="btn btn-small" data-path="hortikultura">Mulai jalur hortikultura ↗</button></article>
+            <article class="path-card"><span class="path-tag">02 · Kopi</span><h3>Dari buah kopi ke produk bermutu.</h3><p>Pascapanen dan Pengolahan Kopi → Pengendalian Mutu dan Penyimpanan Kopi → Pengemasan, Pelabelan, dan Identitas Produk.</p><button type="button" class="btn btn-small" data-path="kopi">Mulai jalur kopi ↗</button></article>
+            <article class="path-card"><span class="path-tag">03 · Teh</span><h3>Mengendalikan proses teh.</h3><p>Pengolahan Teh dan Pengendalian Proses → Higiene, Sanitasi, dan Keamanan Pangan → Pengemasan, Pelabelan, dan Identitas Produk.</p><button type="button" class="btn btn-small" data-path="teh">Mulai jalur teh ↗</button></article>
+            <article class="path-card path-card-wide"><span class="path-tag">04 · Penguatan usaha</span><h3>Dari keterampilan menjadi peluang usaha.</h3><p>Setelah kursus teknis, lanjutkan ke higiene dan sanitasi, kemasan dan label, lalu Kewirausahaan Agroindustri dan Akses Pasar.</p><button type="button" class="btn btn-small" data-path="usaha">Mulai jalur usaha ↗</button></article>
+          </div>
+          <div class="path-detail" id="pathwayDetail" hidden aria-live="polite" style="display:none"></div>
+        </div>
+      </section>
+
+      <section class="section how" id="cara-belajar">
+        <div class="container">
+          <span class="eyebrow">Model pembelajaran campuran</span><h2>Online untuk memahami.<br>Offline untuk menguasai.</h2>
+          <div class="how-grid">
+            <article class="how-card"><span class="how-num">01</span><h3>Pelajari materi online</h3><p>Tonton video, baca ringkasan, buka referensi, dan kerjakan kuis untuk menyiapkan pengetahuan dasar sebelum praktik.</p></article>
+            <article class="how-card"><span class="how-num">02</span><h3>Praktik di jejaring GELORA</h3><p>Lanjutkan pembelajaran melalui demonstrasi, praktik terarah, dan pendampingan di BLK Klampok, simpul pelatihan, atau TEFA sesuai klaster.</p></article>
+            <article class="how-card"><span class="how-num">03</span><h3>Bangun portofolio kompetensi</h3><p>Simpan catatan proses, lembar kerja, dan hasil praktik. Portofolio dapat menjadi bahan umpan balik instruktur dan mitra usaha.</p></article>
+          </div>
+          <div class="hybrid"><div><h3>Terhubung dengan layanan pelatihan dan sertifikasi</h3><p>Penyelesaian kursus online ini merupakan bukti belajar mandiri, bukan sertifikat kompetensi BNSP. Uji kompetensi formal tetap mengikuti skema, persyaratan, dan asesmen oleh LSP yang berwenang.</p></div><div class="hybrid-steps"><span>Belajar online</span><b>→</b><span>Praktik langsung</span><b>→</b><span>Asesmen kompetensi</span></div></div>
+        </div>
+      </section>
+    </div>
+
+    <section id="learningView" class="learning-view" aria-live="polite">
+      <div class="container">
+        <div class="breadcrumb"><button id="backToCatalog">← Kembali ke katalog</button> &nbsp; / &nbsp; <span id="crumbCourse">Kursus</span></div>
+        <div class="course-heading"><div><span class="eyebrow" id="courseCategory">Klaster</span><h2 id="learningTitle">Judul kursus</h2><p id="learningDescription"></p></div><div><span class="chip" id="learningLevel"></span> <span class="chip" id="learningDuration"></span></div></div>
+        <div class="course-layout">
+          <aside class="lesson-sidebar">
+            <div class="sidebar-top"><b>Materi kursus</b><span id="sideProgress">0 dari 0 modul selesai</span><div class="bar"><span id="courseBar"></span></div></div>
+            <div class="lesson-list" id="lessonList"></div>
+          </aside>
+          <article class="lesson-main">
+            <div class="main-top"><span class="eyebrow" id="lessonKicker">Modul 01</span><h3 id="lessonTitle">Judul modul</h3><p id="lessonMeta"></p></div>
+            <div class="media-stage" id="mediaStage"></div>
+            <div class="media-caption" id="mediaCaption">Video referensi pembelajaran.</div>
+            <div class="tabs" role="tablist" aria-label="Bagian modul">
+              <button class="tab active" data-tab="materi" role="tab" aria-selected="true">Materi</button>
+              <button class="tab" data-tab="bacaan" role="tab" aria-selected="false">Bahan bacaan</button>
+              <button class="tab" data-tab="tugas" role="tab" aria-selected="false">Tantangan praktik</button>
+              <button class="tab" data-tab="kuis" role="tab" aria-selected="false">Kuis kursus</button>
+            </div>
+            <div class="tab-panel" id="tab-materi" role="tabpanel"></div>
+            <div class="tab-panel" id="tab-bacaan" role="tabpanel" hidden></div>
+            <div class="tab-panel" id="tab-tugas" role="tabpanel" hidden></div>
+            <div class="tab-panel" id="tab-kuis" role="tabpanel" hidden></div>
+            <div class="lesson-actions"><span class="muted" id="lessonStatus">Tandai modul setelah selesai dipelajari.</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-outline btn-small" id="markComplete">Tandai selesai ✓</button><button class="btn btn-small" id="nextLesson">Modul berikutnya →</button></div></div>
+          </article>
+        </div>
+        <div class="prototype-warning"><strong>Perlu diingat:</strong> progres dan nilai kuis pada prototipe ini tersimpan di penyimpanan browser pada perangkat yang digunakan. Data belum tersinkron antarperangkat atau antar-peserta karena sistem akun dan server belum dibangun.</div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container footer-line"><div><a href="./index.html">← Kembali ke website GELORA</a><p>Akademi GELORA · Draft platform pembelajaran digital untuk penguatan keterampilan agroindustri Banjarnegara.</p></div><p>Video dan bahan bacaan eksternal tetap mengikuti pemilik dan sumber aslinya.</p></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/courses.js?v=20261212-referrerfix2"></script>
+  <script src="assets/js/akademi.js?v=20261212-referrerfix2"></script>
+</body>
+</html>
